@@ -42,11 +42,11 @@ importers:
         specifier: ^1.0.0
         version: 1.0.0(@formulavize/compiler-frontend-fiz@1.0.0(@codemirror/language@6.13.1)(@codemirror/lint@6.9.7)(@codemirror/state@6.7.6)(@formulavize/lang-fiz@2.3.1)(@lezer/common@1.5.5))(vue@3.5.44(typescript@6.0.3))
       '@formulavize/renderer-cytoscape-formulavize':
-        specifier: ^1.0.0
-        version: 1.0.0(@formulavize/compiler-frontend-fiz@1.0.0(@codemirror/language@6.13.1)(@codemirror/lint@6.9.7)(@codemirror/state@6.7.6)(@formulavize/lang-fiz@2.3.1)(@lezer/common@1.5.5))(@formulavize/renderer-api-formulavize@1.0.0(@formulavize/compiler-frontend-fiz@1.0.0(@codemirror/language@6.13.1)(@codemirror/lint@6.9.7)(@codemirror/state@6.7.6)(@formulavize/lang-fiz@2.3.1)(@lezer/common@1.5.5))(vue@3.5.44(typescript@6.0.3)))(@napi-rs/canvas@1.1.0)(jsdom@30.1.3)(vue@3.5.44(typescript@6.0.3))
+        specifier: ^1.0.1
+        version: 1.0.1(@formulavize/compiler-frontend-fiz@1.0.0(@codemirror/language@6.13.1)(@codemirror/lint@6.9.7)(@codemirror/state@6.7.6)(@formulavize/lang-fiz@2.3.1)(@lezer/common@1.5.5))(@formulavize/renderer-api-formulavize@1.0.0(@formulavize/compiler-frontend-fiz@1.0.0(@codemirror/language@6.13.1)(@codemirror/lint@6.9.7)(@codemirror/state@6.7.6)(@formulavize/lang-fiz@2.3.1)(@lezer/common@1.5.5))(vue@3.5.44(typescript@6.0.3)))(@napi-rs/canvas@1.1.0)(jsdom@30.1.3)(vue@3.5.44(typescript@6.0.3))
       '@formulavize/renderer-minimal-formulavize':
-        specifier: ^1.0.0
-        version: 1.0.0(@formulavize/compiler-frontend-fiz@1.0.0(@codemirror/language@6.13.1)(@codemirror/lint@6.9.7)(@codemirror/state@6.7.6)(@formulavize/lang-fiz@2.3.1)(@lezer/common@1.5.5))(@formulavize/renderer-api-formulavize@1.0.0(@formulavize/compiler-frontend-fiz@1.0.0(@codemirror/language@6.13.1)(@codemirror/lint@6.9.7)(@codemirror/state@6.7.6)(@formulavize/lang-fiz@2.3.1)(@lezer/common@1.5.5))(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))
+        specifier: ^1.0.1
+        version: 1.0.1(@formulavize/compiler-frontend-fiz@1.0.0(@codemirror/language@6.13.1)(@codemirror/lint@6.9.7)(@codemirror/state@6.7.6)(@formulavize/lang-fiz@2.3.1)(@lezer/common@1.5.5))(@formulavize/renderer-api-formulavize@1.0.0(@formulavize/compiler-frontend-fiz@1.0.0(@codemirror/language@6.13.1)(@codemirror/lint@6.9.7)(@codemirror/state@6.7.6)(@formulavize/lang-fiz@2.3.1)(@lezer/common@1.5.5))(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))
       '@lezer/common':
         specifier: ^1.5.5
         version: 1.5.5
@@ -634,8 +634,8 @@ packages:
       vue:
         optional: true
 
-  '@formulavize/renderer-cytoscape-formulavize@1.0.0':
-    resolution: {integrity: sha512-fAsaUSPe13DHcwoTjZP/8h6YS9QToSXqOo/1f1nk6GeKJuECwNFBa749pyzQOFXdB7pdWiedE0EW9TOm4aKZCQ==}
+  '@formulavize/renderer-cytoscape-formulavize@1.0.1':
+    resolution: {integrity: sha512-U01y0VtMpHgd+rlBRg4YSriZ5gg9EJO78WLDy7nYmyLBHUPZzdyB+QN6Dx0ALLlkeP5UC+Xjz3dGpRYt6dH7NQ==}
     peerDependencies:
       '@formulavize/compiler-frontend-fiz': ^1.0.0
       '@formulavize/renderer-api-formulavize': ^1.0.0
@@ -647,13 +647,18 @@ packages:
         optional: true
       jsdom:
         optional: true
+      vue:
+        optional: true
 
-  '@formulavize/renderer-minimal-formulavize@1.0.0':
-    resolution: {integrity: sha512-6dbEVPx9V+ix6J1p3GkC0SN2JWYsX9Q2mBYH7IVCGjPsPwNNANwkTORzJntHEu8PGXPTXKcb859GuTQ4+1cMjA==}
+  '@formulavize/renderer-minimal-formulavize@1.0.1':
+    resolution: {integrity: sha512-U6m41rcFTk9u4/fyS/+tPTySSXXS934HSGBv1pxia+S9ZJiq34/J4vzSnYwBvt3tedPFlTQn+WZUHXAWUHQIKw==}
     peerDependencies:
       '@formulavize/compiler-frontend-fiz': ^1.0.0
       '@formulavize/renderer-api-formulavize': ^1.0.0
       vue: ^3.5.44
+    peerDependenciesMeta:
+      vue:
+        optional: true
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -3404,7 +3409,7 @@ snapshots:
     optionalDependencies:
       vue: 3.5.44(typescript@6.0.3)
 
-  '@formulavize/renderer-cytoscape-formulavize@1.0.0(@formulavize/compiler-frontend-fiz@1.0.0(@codemirror/language@6.13.1)(@codemirror/lint@6.9.7)(@codemirror/state@6.7.6)(@formulavize/lang-fiz@2.3.1)(@lezer/common@1.5.5))(@formulavize/renderer-api-formulavize@1.0.0(@formulavize/compiler-frontend-fiz@1.0.0(@codemirror/language@6.13.1)(@codemirror/lint@6.9.7)(@codemirror/state@6.7.6)(@formulavize/lang-fiz@2.3.1)(@lezer/common@1.5.5))(vue@3.5.44(typescript@6.0.3)))(@napi-rs/canvas@1.1.0)(jsdom@30.1.3)(vue@3.5.44(typescript@6.0.3))':
+  '@formulavize/renderer-cytoscape-formulavize@1.0.1(@formulavize/compiler-frontend-fiz@1.0.0(@codemirror/language@6.13.1)(@codemirror/lint@6.9.7)(@codemirror/state@6.7.6)(@formulavize/lang-fiz@2.3.1)(@lezer/common@1.5.5))(@formulavize/renderer-api-formulavize@1.0.0(@formulavize/compiler-frontend-fiz@1.0.0(@codemirror/language@6.13.1)(@codemirror/lint@6.9.7)(@codemirror/state@6.7.6)(@formulavize/lang-fiz@2.3.1)(@lezer/common@1.5.5))(vue@3.5.44(typescript@6.0.3)))(@napi-rs/canvas@1.1.0)(jsdom@30.1.3)(vue@3.5.44(typescript@6.0.3))':
     dependencies:
       '@floating-ui/dom': 1.8.0
       '@formulavize/compiler-frontend-fiz': 1.0.0(@codemirror/language@6.13.1)(@codemirror/lint@6.9.7)(@codemirror/state@6.7.6)(@formulavize/lang-fiz@2.3.1)(@lezer/common@1.5.5)
@@ -3416,17 +3421,18 @@ snapshots:
       cytoscape-svg: 0.4.0(cytoscape@3.34.4)
       file-saver: 2.0.5
       ts-pattern: 5.9.2
-      vue: 3.5.44(typescript@6.0.3)
       zod: 4.6.7
     optionalDependencies:
       '@napi-rs/canvas': 1.1.0
       jsdom: 30.1.3
+      vue: 3.5.44(typescript@6.0.3)
 
-  '@formulavize/renderer-minimal-formulavize@1.0.0(@formulavize/compiler-frontend-fiz@1.0.0(@codemirror/language@6.13.1)(@codemirror/lint@6.9.7)(@codemirror/state@6.7.6)(@formulavize/lang-fiz@2.3.1)(@lezer/common@1.5.5))(@formulavize/renderer-api-formulavize@1.0.0(@formulavize/compiler-frontend-fiz@1.0.0(@codemirror/language@6.13.1)(@codemirror/lint@6.9.7)(@codemirror/state@6.7.6)(@formulavize/lang-fiz@2.3.1)(@lezer/common@1.5.5))(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))':
+  '@formulavize/renderer-minimal-formulavize@1.0.1(@formulavize/compiler-frontend-fiz@1.0.0(@codemirror/language@6.13.1)(@codemirror/lint@6.9.7)(@codemirror/state@6.7.6)(@formulavize/lang-fiz@2.3.1)(@lezer/common@1.5.5))(@formulavize/renderer-api-formulavize@1.0.0(@formulavize/compiler-frontend-fiz@1.0.0(@codemirror/language@6.13.1)(@codemirror/lint@6.9.7)(@codemirror/state@6.7.6)(@formulavize/lang-fiz@2.3.1)(@lezer/common@1.5.5))(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))':
     dependencies:
       '@formulavize/compiler-frontend-fiz': 1.0.0(@codemirror/language@6.13.1)(@codemirror/lint@6.9.7)(@codemirror/state@6.7.6)(@formulavize/lang-fiz@2.3.1)(@lezer/common@1.5.5)
       '@formulavize/renderer-api-formulavize': 1.0.0(@formulavize/compiler-frontend-fiz@1.0.0(@codemirror/language@6.13.1)(@codemirror/lint@6.9.7)(@codemirror/state@6.7.6)(@formulavize/lang-fiz@2.3.1)(@lezer/common@1.5.5))(vue@3.5.44(typescript@6.0.3))
       file-saver: 2.0.5
+    optionalDependencies:
       vue: 3.5.44(typescript@6.0.3)
 
   '@humanfs/core@0.19.2':
