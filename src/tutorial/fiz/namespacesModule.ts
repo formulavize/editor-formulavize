@@ -42,7 +42,7 @@ const scopeItOutPuzzlet: Puzzlet = {
   successCriteria: [
     {
       description:
-        "Pass a namespaced variable to a function outside the namespace",
+        "Pass a variable in the namespace to a function outside the namespace",
       check: (compilation: Compilation) => {
         const topLevelNodeIds = getDagNodesIds(compilation.DAG);
         const childDags = compilation.DAG.getChildDags();
