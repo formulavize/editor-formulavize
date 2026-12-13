@@ -171,7 +171,7 @@ const aceOfDiamondsPuzzlet: Puzzlet = {
   clearEditorOnStart: true,
   successCriteria: [
     {
-      description: "Create a top node (0 in, 2 out)",
+      description: "Create a top node (0 in-edges, 2 out-edges)",
       check: (compilation: Compilation) => {
         const edgeList = compilation.DAG.getEdgeList();
         return compilation.DAG.getNodeList().some(
@@ -182,7 +182,7 @@ const aceOfDiamondsPuzzlet: Puzzlet = {
       },
     },
     {
-      description: "Create a side node (1 in, 1 out)",
+      description: "Create a side node (1 in-edge, 1 out-edge)",
       check: (compilation: Compilation) => {
         const edgeList = compilation.DAG.getEdgeList();
         return compilation.DAG.getNodeList().some(
@@ -193,7 +193,7 @@ const aceOfDiamondsPuzzlet: Puzzlet = {
       },
     },
     {
-      description: "Create 2 side nodes (1 in, 1 out)",
+      description: "Create 2 side nodes (1 in-edge, 1 out-edge)",
       check: (compilation: Compilation) => {
         const edgeList = compilation.DAG.getEdgeList();
         const sideNodeCount = compilation.DAG.getNodeList().filter(
@@ -205,7 +205,7 @@ const aceOfDiamondsPuzzlet: Puzzlet = {
       },
     },
     {
-      description: "Create a bottom node (2 in, 0 out)",
+      description: "Create a bottom node (2 in-edges, 0 out-edges)",
       check: (compilation: Compilation) => {
         const edgeList = compilation.DAG.getEdgeList();
         return compilation.DAG.getNodeList().some(
