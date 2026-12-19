@@ -20,8 +20,8 @@ function hasLink(
 const usingNamespacePuzzlet: Puzzlet = {
   name: "Using Namespace",
   instructions: [
-    normal("ns[ ] is a namespace.\n"),
     normal("Namespaces consist of a word followed by [ ].\n"),
+    normal("e.g. ns[ ] is a namespace.\n"),
     normal("Namespaces can contain statements inside the [ ].\n"),
     normal("Namespaces without statements are not visualized.\n"),
     normal("Add a function call in the namespace below."),
@@ -45,7 +45,7 @@ const scopeItOutPuzzlet: Puzzlet = {
     normal("Namespaces create a new scope for their statements.\n"),
     normal("Variables in a namespace cannot be used outside its scope,\n"),
     normal("unless they are referenced with a qualified name.\n"),
-    normal("ns.x is an example of a qualified name.\n"),
+    normal("e.g. ns.x is an example of a qualified name.\n"),
     normal("A qualified name is a dot '.' separated name path\n"),
     normal("starting from a namespace in the local scope\n"),
     normal("and ending in a variable in that namespace.\n"),
@@ -126,7 +126,7 @@ const outerSpacePuzzlet: Puzzlet = {
   name: "Outer Space",
   instructions: [
     normal("Namespaces can be nested inside other namespaces.\n"),
-    normal("Reference nested values with a deeper qualified name.\n"),
+    normal("Reference a deeply nested variable using a qualified name.\n"),
     normal("Uncomment the assignment and function call below."),
   ],
   examples: [
