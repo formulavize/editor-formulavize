@@ -36,8 +36,17 @@ function mountEditor(props: Record<string, unknown> = {}): MountedEditor {
   return wrapper as MountedEditor;
 }
 
+// The text each error marker is drawn over, which is what shows whether a
+// marker sits on the token the compiler reported or on a stale offset.
+function markerTexts(): string[] {
+  return Array.from(
+    document.body.querySelectorAll(".cm-lintRange-error"),
+    (el) => el.textContent ?? "",
+  );
+}
+
 function errorMarkers(): number {
-  return document.body.querySelectorAll(".cm-lintRange-error").length;
+  return markerTexts().length;
 }
 
 function notFound(from: number): Diagnostic {
@@ -127,6 +136,30 @@ describe("TextEditor diagnostics", () => {
 
       expect(errorMarkers()).toBe(2);
     }
+  });
+
+  // Diagnostics are published to the editor before the tutorial rewrites its
+  // header, so the rewrite is CodeMirror's to account for: it maps the applied
+  // markers through the change instead of leaving them at the offsets the
+  // compiler gave for the shorter document. useCompilation's ordering test
+  // pins the half of this that lives on the other side of the prop.
+  test("markers follow the text when the header is rewritten", async () => {
+    const editor = mountEditor({ tutorialMode: true });
+    const header = "/* step 1\n======= */\n";
+    editor.vm.setTutorialHeaderText(header);
+    editor.vm.setExamplesText("g(x); h(x)\n");
+    await editor.setProps({
+      codeDiagnostics: [
+        notFound(header.length + 2),
+        notFound(header.length + 8),
+      ],
+    });
+    expect(markerTexts()).toEqual(["x", "x"]);
+
+    // Four characters longer, so an unmapped marker would slide into the header.
+    editor.vm.setTutorialHeaderText("/* step 1 (1)\n======= */\n");
+
+    expect(markerTexts()).toEqual(["x", "x"]);
   });
 
   test("clears markers when the compiler reports no errors", async () => {
