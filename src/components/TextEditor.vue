@@ -109,7 +109,7 @@ const bypassWriteProtection = Annotation.define<boolean>();
 // also the half of the puzzlet-transition bug that is not fixed by clearing the
 // history, since the checklist is rewritten after every compilation.
 // An undo carries no annotation of its own, so a recorded header write would
-// come back as a transaction the filter above cancels -- after the history has
+// come back as a transaction the filter below cancels -- after the history has
 // already dropped it, leaving the keystroke to do nothing at all.
 const programmaticWriteAnnotations = [
   bypassWriteProtection.of(true),
