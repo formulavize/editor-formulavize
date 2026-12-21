@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.17.1](https://github.com/formulavize/editor-formulavize/compare/v1.17.0...v1.17.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* **editor:** lint diagnostics restored in tutorial mode ([#101](https://github.com/formulavize/editor-formulavize/issues/101)) ([1a51099](https://github.com/formulavize/editor-formulavize/commit/1a51099d53c07d9c2066a512f876f7f992246b59))
+* **editor:** prevent tutorial header from entering undo history ([#103](https://github.com/formulavize/editor-formulavize/issues/103)) ([ded3141](https://github.com/formulavize/editor-formulavize/commit/ded3141b77483d8357b9575050ad179e54c26f85))
+
 ## [1.17.0](https://github.com/formulavize/editor-formulavize/compare/v1.16.0...v1.17.0) (2026-12-20)
 
 
