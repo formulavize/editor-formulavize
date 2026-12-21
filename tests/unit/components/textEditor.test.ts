@@ -53,6 +53,15 @@ function emitCount(editor: MountedEditor): number {
   return (editor.emitted("update-editorstate") ?? []).length;
 }
 
+interface EditorViewHandle {
+  state: { doc: { toString: () => string } };
+  dispatch: (spec: unknown) => void;
+}
+
+function editorView(editor: MountedEditor): EditorViewHandle {
+  return (editor.vm as unknown as { editorView: EditorViewHandle }).editorView;
+}
+
 beforeEach(() => {
   // Only the timers the diagnostics and debounce paths use. CodeMirror's own
   // measure cycle runs off requestAnimationFrame, which stays real.
@@ -173,16 +182,27 @@ describe("TextEditor tutorial header", () => {
     editor.vm.setTutorialHeaderText(header);
     editor.vm.setTutorialHeaderText(header);
 
-    const view = (
-      editor.vm as unknown as {
-        editorView: {
-          state: { doc: { toString: () => string } };
-          dispatch: (spec: unknown) => void;
-        };
-      }
-    ).editorView;
+    const view = editorView(editor);
     view.dispatch({ changes: { from: 0, to: 2, insert: "XX" } });
 
     expect(view.state.doc.toString().startsWith(header)).toBe(true);
+  });
+
+  // The skipped dispatch still has to carry its effects. A header rewrite
+  // resets the examples position, and the first setExamplesText of a puzzlet
+  // relies on that reset to insert at the header boundary instead of replacing
+  // a range left over from the puzzlet before it.
+  test("an identical rewrite still resets the examples position", () => {
+    const editor = mountEditor({ tutorialMode: true });
+    const header = "/* fiz Tutorial (7/33)\n==================== */\n";
+    editor.vm.setTutorialHeaderText(header);
+    editor.vm.setExamplesText("first\n");
+
+    editor.vm.setTutorialHeaderText(header);
+    editor.vm.setExamplesText("second\n");
+
+    expect(editorView(editor).state.doc.toString()).toBe(
+      header + "second\nfirst\n",
+    );
   });
 });

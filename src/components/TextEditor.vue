@@ -445,7 +445,17 @@ export default defineComponent({
       // new editor state, trigger another compilation, and rewrite the header
       // again -- a loop that recompiles the recipe several times a second for
       // as long as the tutorial is open.
+      // The effects still go out, since only the text is unchanged: the
+      // examples position they reset is what setExamplesText reads to decide
+      // where a puzzlet's examples begin. A transaction carrying no changes is
+      // not a document change, so it does not re-enter that loop.
       if (this.editorView.state.doc.sliceString(0, headerLength) === text) {
+        this.editorView.dispatch({
+          effects: [
+            setReadOnlyHeaderLengthEffect.of(text.length),
+            setExamplesEndPositionEffect.of(0),
+          ],
+        });
         return;
       }
       this.editorView.dispatch({
