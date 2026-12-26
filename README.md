@@ -7,6 +7,8 @@
 <p align="center">
   Stylizeable workflow diagrams from <strong>fiz</strong>.
   <br />
+  <a href="https://editor.formulavize.com">Try it</a>
+  ·
   <a href="https://docs.formulavize.com">Documentation</a>
 </p>
 
@@ -42,10 +44,16 @@ drawn.
 - **Pluggable renderers** — the app ships a Cytoscape.js renderer (dagre, ELK,
   breadthfirst, and manual layouts) plus a minimal text renderer; a recipe picks
   one with `^<name>{ }`.
-- **Headless CLI** — render a `.fiz` file to PNG, JPG, SVG, or TXT without a
-  browser.
 - **Interactive tutorial** — the language taught one puzzle at a time, in the
-  app.
+  app, with per-module level select and saved progress.
+- **Light, dark, and system themes**, carried through the editor and the
+  rendered graph alike.
+- **Debug mode** — tabs beside the graph dumping the AST, the DAG, the error
+  report, the completion index, and the resolved import tree.
+
+The same recipes render outside the browser with
+[`fviz`](https://github.com/formulavize/cli-formulavize), the command line
+renderer.
 
 ## Getting Started
 
@@ -58,21 +66,6 @@ pnpm dev        # Vite dev server
 
 Then open the URL Vite prints. The app starts with an example recipe loaded; the
 graduation-cap button in the toolbar opens the tutorial.
-
-## Command Line
-
-`pnpm cli` renders a recipe headlessly, using the same compiler and the renderer
-the recipe itself selects:
-
-```sh
-pnpm cli recipe.fiz                                # -> recipe.png
-pnpm cli recipe.fiz -o out/graph.svg --theme dark   # svg, dark theme
-pnpm cli recipe.fiz --format jpg --scale 2          # double-scale jpg
-pnpm cli --help
-```
-
-Relative imports in a recipe resolve against that recipe's own directory. See
-the [CLI reference](https://docs.formulavize.com/app/cli) for every flag.
 
 ## The fiz Language
 
@@ -98,35 +91,34 @@ the complete list.
 
 ## Architecture
 
+This repository is the browser app: it hosts the editor, supplies the compiler
+frontend, registers the renderers it ships with, and asks whichever one the
+recipe selected to draw. The grammar, the compiler, the renderer contract and
+the renderers themselves each live in their own package, consumed from npm.
+
 ```
 fiz source (CodeMirror editor)
-  → [lang-fiz / lezer-fiz]     → Lezer syntax tree
-  → [compiler/astFactory.ts]   → RecipeTreeNode (normalized AST)
-  → [compiler/dagFactory.ts]   → Dag
-  → [renderers/cyDag]          → interactive graph
+  → [@formulavize/lang-fiz / lezer-fiz]            → Lezer syntax tree
+  → [@formulavize/compiler-frontend-fiz]           → Dag
+  → [@formulavize/renderer-api-formulavize]        → the renderer the recipe selected
+  → [@formulavize/renderer-cytoscape-formulavize]  → interactive graph
 ```
 
-| Path                | What lives there                                                |
-| ------------------- | --------------------------------------------------------------- |
-| `src/compiler/`     | Parser driver, AST, DAG, imports, diagnostics. Renderer-neutral |
-| `src/components/`   | Vue components: editor, graph view, toolbar, popups             |
-| `src/rendererApi/`  | The renderer contract and registry. Knows nothing of Cytoscape  |
-| `src/renderers/`    | `cyDag` (Cytoscape), `minExample` (worked reference renderer)   |
-| `src/autocomplete/` | Completions built from the current DAG and the active renderer  |
-| `src/editor/`       | CodeMirror extensions that are not completions                  |
-| `src/cli/`          | The `fviz` CLI entry point and its Node file fetcher            |
-| `src/tutorial/`     | Tutorial lesson plan and puzzlets                               |
-| `tests/`            | Vitest unit and integration tests                               |
+The packages this app composes, all published to npm:
 
-The fiz grammar itself lives in two sibling packages, consumed from npm:
-[`@formulavize/lezer-fiz`](https://www.npmjs.com/package/@formulavize/lezer-fiz)
-(the Lezer grammar) and
-[`@formulavize/lang-fiz`](https://www.npmjs.com/package/@formulavize/lang-fiz)
-(the CodeMirror language integration).
+| Package                                                                                                                    | What it is                             |
+| -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| [`@formulavize/lezer-fiz`](https://www.npmjs.com/package/@formulavize/lezer-fiz)                                           | The Lezer grammar for fiz              |
+| [`@formulavize/lang-fiz`](https://www.npmjs.com/package/@formulavize/lang-fiz)                                             | CodeMirror 6 language integration      |
+| [`@formulavize/compiler-frontend-fiz`](https://www.npmjs.com/package/@formulavize/compiler-frontend-fiz)                   | source → AST → `Dag`, renderer-neutral |
+| [`@formulavize/renderer-api-formulavize`](https://www.npmjs.com/package/@formulavize/renderer-api-formulavize)             | The renderer contract and registry     |
+| [`@formulavize/renderer-cytoscape-formulavize`](https://www.npmjs.com/package/@formulavize/renderer-cytoscape-formulavize) | The default Cytoscape.js renderer      |
+| [`@formulavize/renderer-minimal-formulavize`](https://www.npmjs.com/package/@formulavize/renderer-minimal-formulavize)     | A text renderer; the reference plugin  |
 
-**Adding a renderer:** write a `RendererPlugin` against `src/rendererApi/` and
-add it to `src/renderers/defaultRenderers.ts` — that is the only existing file
-that changes. `src/renderers/minExample/` is the reference implementation.
+[AGENTS.md](AGENTS.md) has the design notes: what belongs in this package and
+what belongs in a sibling, how the `src/` tree is laid out, how a renderer is
+registered, and the dependency rules that keep `Dag` one type across the
+boundary.
 
 ## Scripts
 
@@ -135,7 +127,6 @@ that changes. `src/renderers/minExample/` is the reference implementation.
 | `pnpm dev`           | Vite dev server                       |
 | `pnpm build`         | Type-check with `vue-tsc`, then build |
 | `pnpm serve`         | Preview a production build            |
-| `pnpm cli`           | Run the headless renderer CLI         |
 | `pnpm test`          | Vitest unit and integration tests     |
 | `pnpm test:watch`    | Vitest in watch mode                  |
 | `pnpm test:coverage` | Coverage report                       |
@@ -151,8 +142,5 @@ Run a single test file with `pnpm vitest run tests/unit/path/to/file.test.ts`.
   enforced by commitlint; `pnpm cz` (commitizen) will prompt you through one.
 - Husky and lint-staged run ESLint and Prettier on staged files before a commit.
 - PR titles are linted, and CI runs build, tests, lint, and format on every PR.
-- Releases are cut by release-please from the commit history.
-
-## License
-
-[MIT](LICENSE)
+- Releases are cut by release-please from the commit history, and `main` deploys
+  to [editor.formulavize.com](https://editor.formulavize.com) via GitHub Pages.
