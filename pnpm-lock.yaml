@@ -177,10 +177,6 @@ importers:
       vue-tsc:
         specifier: ^3.4.5
         version: 3.4.5(typescript@6.0.3)
-    optionalDependencies:
-      '@rollup/rollup-linux-x64-gnu':
-        specifier: ^5.2.1
-        version: 5.2.1
 
 packages:
 
@@ -790,12 +786,6 @@ packages:
 
   '@rolldown/pluginutils@1.1.2':
     resolution: {integrity: sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA==}
-
-  '@rollup/rollup-linux-x64-gnu@5.2.1':
-    resolution: {integrity: sha512-Ii01pEVTu5X2AJWm0a4X0GGZbpPPfr9qbkTs1ibNoWrLXxZ0lSuuSBQzy3pXsZBjIdIRed/g3pb+g0Akp8aVPg==}
-    cpu: [x64]
-    os: [linux]
-    libc: [glibc]
 
   '@rrweb/record@2.1.1':
     resolution: {integrity: sha512-c2u175R+daC37PhbjaQV0migxtIXsLuD0mRgRstj/x/CRmLGctRlDi373/4miIUclleq4eZIQXAglH9opclFRQ==}
@@ -3310,9 +3300,6 @@ snapshots:
   '@rolldown/pluginutils@1.0.1': {}
 
   '@rolldown/pluginutils@1.1.2': {}
-
-  '@rollup/rollup-linux-x64-gnu@5.2.1':
-    optional: true
 
   '@rrweb/record@2.1.1':
     dependencies:
